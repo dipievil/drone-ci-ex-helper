@@ -1,6 +1,6 @@
 import * as path from 'path';
 import Mocha from 'mocha';
-import glob from 'glob';
+import { glob } from 'glob';
 
 export function run(): Promise<void> {
   // Create the mocha test
@@ -12,13 +12,9 @@ export function run(): Promise<void> {
   const testsRoot = path.resolve(__dirname, '..');
 
   return new Promise((c, e) => {
-    glob('**/**.test.js', { cwd: testsRoot }, (err: Error | null, files: string[]) => {
-      if (err) {
-        return e(err);
-      }
-
+    glob('**/**.test.js', { cwd: testsRoot }).then((files) => {
       // Add files to the test suite
-      files.forEach((f: string) => mocha.addFile(path.resolve(testsRoot, f)));
+      files.forEach((f) => mocha.addFile(path.resolve(testsRoot, f)));
 
       try {
         // Run the mocha test
@@ -33,6 +29,6 @@ export function run(): Promise<void> {
         console.error(err);
         e(err);
       }
-    });
+    }).catch(e);
   });
 }
