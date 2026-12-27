@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "Drone CI Helper - VS Code Client",
   "main": "./out/extension.js",
+  "engines": {
+    "node": ">=24.5"
+  },
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -w -p ./",
