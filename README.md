@@ -82,13 +82,13 @@ name: default
 
 steps:
   - name: build
-    image: node:18
+    image: node:24
     commands:
       - npm install
       - npm run build
 
   - name: test
-    image: node:18
+    image: node:24
     commands:
       - npm test
 
